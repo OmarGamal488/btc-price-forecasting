@@ -1,0 +1,68 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# BTC Price Forecasting Portal — docker-compose.yml
+#
+# QUICK START
+#   Build and start:
+#     docker compose up --build
+#
+#   Run detached:
+#     docker compose up --build -d
+#
+#   Check health (after ~60 s start-up):
+#     curl http://localhost:8501/_stcore/health
+#     # or open http://localhost:8501 in a browser
+#
+#   View logs:
+#     docker compose logs -f app
+#
+#   Open a shell in the running container:
+#     docker compose exec app bash
+#
+#   Stop (volumes are preserved):
+#     docker compose down
+#
+#   Stop AND delete named volumes (clears HF model cache):
+#     docker compose down -v
+#
+# PREREQUISITES
+#   Ensure host-side bind-mount targets exist before the first run so Docker
+#   does not create them as root:
+#     mkdir -p data/raw data/processed mlruns
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: btc-price-forecasting:latest
+    container_name: btc_forecasting_app
+    ports:
+      - "8501:8501"
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      # All environment-specific secrets or overrides go in a .env file.
+      # Example: MLFLOW_TRACKING_URI=http://mlflow:5000
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      # Bind mounts: user-uploaded CSVs and processed files persist on the host.
+      - ./data:/app/data
+      # Future MLflow run storage; also readable by 'mlflow ui' on the host.
+      - ./mlruns:/app/mlruns
+      # Named volume: Chronos (~400 MB HF model) survives container restarts
+      # and 'docker compose down' (only removed with 'docker compose down -v').
+      - hf-cache:/home/appuser/.cache/huggingface
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+volumes:
+  hf-cache:
+    driver: local

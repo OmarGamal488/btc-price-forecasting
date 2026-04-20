@@ -1,0 +1,58 @@
+# Version control
+.git/
+.gitignore
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Cache directories
+.mypy_cache/
+.ruff_cache/
+
+# Test suite — no longer needed in the image
+tests/
+
+# Data files (large CSVs must not be baked into the image — mount as volumes)
+data/raw/
+data/processed/
+
+# MLflow run artifacts (persisted via volume mount, not baked in)
+mlruns/
+
+# Jupyter / notebooks (not needed at runtime)
+notebooks/
+*.ipynb
+.ipynb_checkpoints/
+
+# Documentation
+docs/
+
+# IDE and OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+node_modules/
+
+# Hugging Face model cache (persisted via named volume)
+.cache/
+
+# Secrets / environment overrides — never bake into image
+.env
+.env.*
+
+# Scripts not needed at runtime
+scripts/
