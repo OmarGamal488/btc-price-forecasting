@@ -42,6 +42,8 @@ services:
     environment:
       PYTHONUNBUFFERED: "1"
       PYTHONDONTWRITEBYTECODE: "1"
+      # Local deployments serve on 8501; HF Spaces overrides this to 7860.
+      PORT: "8501"
       # All environment-specific secrets or overrides go in a .env file.
       # Example: MLFLOW_TRACKING_URI=http://mlflow:5000
     env_file:
@@ -57,7 +59,7 @@ services:
       - hf-cache:/home/appuser/.cache/huggingface
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      test: ["CMD-SHELL", "curl -f http://localhost:${PORT:-8501}/_stcore/health"]
       interval: 30s
       timeout: 10s
       start_period: 60s

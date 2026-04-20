@@ -83,17 +83,18 @@ COPY --chown=appuser:appuser . .
 
 USER appuser
 
-EXPOSE 8501
+EXPOSE 7860
+
+# Honor $PORT if set (Hugging Face Spaces injects PORT=7860); fall back to
+# 8501 for local development and compose deployments.
+ENV PORT=7860
 
 # Health check polls the Streamlit internal health endpoint.
 # Start period of 60 s allows prophet/torch to finish importing before the
 # first check fires.
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-    CMD curl -f http://localhost:8501/_stcore/health || exit 1
+    CMD curl -f "http://localhost:${PORT}/_stcore/health" || exit 1
 
 # Invoke streamlit as a Python module rather than via its script wrapper.
-# Bypasses any stale shebang baked into /app/.venv/bin/streamlit and makes
-# the CMD robust to future uv/venv path changes.
-CMD ["python", "-m", "streamlit", "run", "app.py", \
-     "--server.port=8501", \
-     "--server.address=0.0.0.0"]
+# sh -c wrapper lets us interpolate ${PORT} at container start.
+CMD ["sh", "-c", "python -m streamlit run app.py --server.port=${PORT} --server.address=0.0.0.0"]

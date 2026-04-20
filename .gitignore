@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# uv / virtualenv
+.venv/
+venv/
+env/
+
+# Data (datasets are too large for git; downloaded at setup time)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model artifacts
+models/*.joblib
+models/*.pt
+models/*.pth
+models/*.pkl
+models/*.bin
+models/shap_explainer.*
+models/feature_names.json
+
+# MLflow
+mlruns/
+mlflow.db
+mlartifacts/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Logs
+*.log
+logs/
+
+# Docker
+
+# Claude Code artifacts
+.claude/
+CLAUDE.md

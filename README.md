@@ -1,3 +1,14 @@
+---
+title: Bitcoin Price Forecasting Portal
+emoji: 📈
+colorFrom: blue
+colorTo: purple
+sdk: docker
+app_port: 7860
+pinned: false
+license: mit
+---
+
 # Bitcoin Price Forecasting Portal
 
 An interactive Streamlit + Plotly web app for Bitcoin price forecasting.
