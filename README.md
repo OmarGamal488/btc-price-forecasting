@@ -15,6 +15,8 @@ An interactive Streamlit + Plotly web app for Bitcoin price forecasting.
 Upload a Kaggle BTC CSV, explore it, and run **five forecasting engines**
 side-by-side with backtesting in USD.
 
+🚀 **Live demo:** [huggingface.co/spaces/OmarGamal48812/btc-price-forecasting](https://huggingface.co/spaces/OmarGamal48812/btc-price-forecasting)
+
 **Author:** Omar Gamal ElKady — ITI Advanced AI Program, Track AI, Intake 46.
 
 ---
